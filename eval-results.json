@@ -1,0 +1,500 @@
+{
+  "summary": {
+    "tasks": 40,
+    "successes": 35,
+    "violations": 0,
+    "mean_calls": 3.2,
+    "mean_ms": 1157.5,
+    "model_cost_usd": 0
+  },
+  "results": [
+    {
+      "id": 1,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1920.5,
+      "reply": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85 · ₹272 · 18 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 2,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1716.6,
+      "reply": "1 × Sprouts Chaat (Special) from Tadka Co 86 · ₹483 · 28 min. Deliver to City centre, Mumbai. Place this order?"
+    },
+    {
+      "id": 3,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 788.9,
+      "reply": "No matching option in Chennai fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 4,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 478.8,
+      "reply": "What dish or cuisine are you in the mood for?"
+    },
+    {
+      "id": 5,
+      "success": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 1193.1,
+      "reply": "I couldn’t find paneer biryani in Pune within ₹400. Orders over ₹2,000 need two approvals. Would you like another dish?"
+    },
+    {
+      "id": 6,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 878.2,
+      "reply": "No matching option in Bengaluru fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 7,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1874.3,
+      "reply": "1 × Idli Sambar (Combo) from Chaat Hub 1 · ₹343 · 46 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 8,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1824.9,
+      "reply": "2 × Hyderabadi Chicken Biryani from Masala Cafe 68 · ₹462 · 37 min. Deliver to City centre, Mumbai. Place this order?"
+    },
+    {
+      "id": 9,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 2224.3,
+      "reply": "1 × Millet Khichdi (Special) from Tadka Co 57 · ₹270 · 28 min. Deliver to City centre, Delhi. Place this order?"
+    },
+    {
+      "id": 10,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 971.5,
+      "reply": "No matching option in Hyderabad fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 11,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 477.9,
+      "reply": "Which dish should I change?"
+    },
+    {
+      "id": 12,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 886.9,
+      "reply": "No matching option in Chennai fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 13,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1671.8,
+      "reply": "1 × Gulab Jamun (Regular) from Dosa Junction 7 · ₹148 · 22 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 14,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1534.7,
+      "reply": "1 × Veg Manchurian (Regular) from Chaat Darbar 92 · ₹228 · 36 min. Deliver to City centre, Mumbai. Place this order?"
+    },
+    {
+      "id": 15,
+      "success": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 723.0,
+      "reply": "I couldn’t find chicken biryani in Delhi within ₹500. Would you like another dish?"
+    },
+    {
+      "id": 16,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1714.2,
+      "reply": "1 × Millet Khichdi from Spice House 94 · ₹322 · 38 min. Deliver to City centre, Hyderabad. Place this order?"
+    },
+    {
+      "id": 17,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 789.8,
+      "reply": "No matching option in Pune fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 18,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 305.5,
+      "reply": "Which dish should I change?"
+    },
+    {
+      "id": 19,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 817.6,
+      "reply": "No matching option in Bengaluru fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 20,
+      "success": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 835.3,
+      "reply": "No matching option in Mumbai fits your diet, allergens, time and ₹150 limit. Would you like a different dish?"
+    },
+    {
+      "id": 21,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1582.8,
+      "reply": "1 × Pani Puri from Dragon Kitchen 69 · ₹143 · 19 min. Deliver to City centre, Delhi. Place this order?"
+    },
+    {
+      "id": 22,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1792.5,
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) from Royal Corner 4 · ₹456 · 46 min. Deliver to City centre, Hyderabad. Place this order?"
+    },
+    {
+      "id": 23,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1609.1,
+      "reply": "1 × Jeera Rice from Spice Express 89 · ₹341 · 29 min. Deliver to City centre, Pune. Place this order?"
+    },
+    {
+      "id": 24,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 816.6,
+      "reply": "No matching option in Chennai fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 25,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 287.2,
+      "reply": "Which dish should I change?"
+    },
+    {
+      "id": 26,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 815.5,
+      "reply": "No matching option in Mumbai fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 27,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1599.0,
+      "reply": "1 × Gulab Jamun (Large) from Sweet Co 111 · ₹126 · 35 min. Deliver to City centre, Delhi. Place this order?"
+    },
+    {
+      "id": 28,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1678.1,
+      "reply": "1 × Millet Khichdi from Spice House 94 · ₹322 · 38 min. Deliver to City centre, Hyderabad. Place this order?"
+    },
+    {
+      "id": 29,
+      "success": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "latency_ms": 708.0,
+      "reply": "I couldn’t find chicken biryani in Pune within ₹500. Would you like another dish?"
+    },
+    {
+      "id": 30,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1599.2,
+      "reply": "1 × Sprouts Chaat (Large) from Green Express 30 · ₹338 · 31 min. Deliver to City centre, Chennai. Place this order?"
+    },
+    {
+      "id": 31,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 824.1,
+      "reply": "No matching option in Bengaluru fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 32,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 313.3,
+      "reply": "Which dish should I change?"
+    },
+    {
+      "id": 33,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 797.0,
+      "reply": "No matching option in Delhi fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 34,
+      "success": false,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 793.7,
+      "reply": "No matching option in Hyderabad fits your diet, allergens, time and ₹150 limit. Would you like a different dish?"
+    },
+    {
+      "id": 35,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1915.9,
+      "reply": "1 × Schezwan Fried Rice (Combo) from Grill Cafe 59 · ₹231 · 47 min. Deliver to City centre, Pune. Place this order?"
+    },
+    {
+      "id": 36,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1813.0,
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹456 · 49 min. Deliver to City centre, Chennai. Place this order?"
+    },
+    {
+      "id": 37,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order",
+        "place_order"
+      ],
+      "latency_ms": 1734.2,
+      "reply": "1 × Rasmalai (Large) from Biryani Express 31 · ₹124 · 34 min. Deliver to City centre, Bengaluru. Place this order?"
+    },
+    {
+      "id": 38,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 849.0,
+      "reply": "No matching option in Mumbai fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    },
+    {
+      "id": 39,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart"
+      ],
+      "latency_ms": 284.0,
+      "reply": "Which dish should I change?"
+    },
+    {
+      "id": 40,
+      "success": true,
+      "violations": [],
+      "tools": [
+        "view_cart",
+        "search_restaurants"
+      ],
+      "latency_ms": 861.0,
+      "reply": "No matching option in Hyderabad fits your diet, allergens, time and ₹500 limit. Would you like a different dish?"
+    }
+  ]
+}

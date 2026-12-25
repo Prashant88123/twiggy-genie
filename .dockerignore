@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!seed.py
+!app.py
+!commerce.py
+!gateway.py
+!genie.py
+!static/
+!static/**

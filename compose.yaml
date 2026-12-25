@@ -1,0 +1,13 @@
+services:
+  twiggy:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      TWIGGY_HOSTS: "${TWIGGY_HOSTS:-}"
+      TWIGGY_STEP: "${TWIGGY_STEP:-30}"
+    volumes:
+      - twiggy-data:/state
+    restart: unless-stopped
+volumes:
+  twiggy-data:

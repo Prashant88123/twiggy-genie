@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Genie · Twiggy</title>
+    <link rel="icon" href="/static/genie.svg" />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script defer src="/static/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <button class="brand" id="home" aria-label="Twiggy home">
+          <svg viewBox="0 0 40 40" width="39" height="39">
+            <path
+              d="M2 18Q2 15 6 15H33Q37 15 37 18C35 37 6 39 2 18Z"
+              fill="currentColor"
+            />
+            <path
+              d="M12 22q7 9 15 0"
+              stroke="white"
+              fill="none"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M21 0Q22 9 31 10Q22 11 21 19Q20 11 11 10Q20 9 21 0M8 4Q8 8 13 9Q8 10 8 14Q7 10 3 9Q7 8 8 4"
+              fill="currentColor"
+            /></svg
+          >twiggy
+        </button>
+        <span class="divider"></span
+        ><button id="location" class="row">
+          <i data-i="map-pin"></i><span id="city">Bengaluru</span
+          ><i data-i="chevron-down"></i>
+        </button>
+        <div class="grow"></div>
+        <button id="orders" class="row">
+          <i data-i="receipt-text"></i><span>My orders</span>
+        </button>
+        <button id="account" class="row">
+          <i data-i="circle-user-round"></i><span>Sign in</span>
+        </button>
+        <button id="mobileCart" aria-label="Open cart">
+          <i data-i="shopping-bag"></i><b>0</b>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="chat">
+        <div class="scroll" id="scroll">
+          <div id="welcome">
+            <img class="mascot" src="/static/genie.svg" alt="" />
+            <h1>What are you <em>craving?</em></h1>
+            <p class="subtitle">
+              I’m Genie, your food assistant. Tell me what sounds good.
+            </p>
+            <div class="suggestions">
+              <div class="row heading">
+                <i data-i="sparkles"></i>
+                <h2>Genie’s picks</h2>
+                <div class="grow"></div>
+                <button id="shuffle" class="row">
+                  <i data-i="refresh-cw"></i>Shuffle
+                </button>
+              </div>
+              <div id="cards"></div>
+            </div>
+          </div>
+          <div id="history" hidden>
+            <div class="row heading">
+              <img src="/static/genie.svg" width="52" alt="" />
+              <h2>Genie</h2>
+              <div class="grow"></div>
+              <button class="row" id="back">
+                <i data-i="layout-grid"></i> Discover
+              </button>
+            </div>
+            <div id="messages" aria-live="polite"></div>
+          </div>
+        </div>
+        <div id="compose">
+          <div id="prompts">
+            <button data-msg="Order something spicy under ₹300">
+              <i data-i="flame"></i>Spicy under ₹300</button
+            ><button data-msg="Find food within 30 minutes">
+              <i data-i="timer"></i>Under 30 min</button
+            ><button data-msg="Suggest a dessert">
+              <i data-i="ice-cream-cone"></i>Something sweet
+            </button>
+          </div>
+          <form id="ask">
+            <input
+              type="text"
+              id="question"
+              autocomplete="off"
+              maxlength="800"
+              required
+              placeholder="Ask Genie for anything you’re craving…"
+              aria-label="Your message"
+            />
+            <button
+              type="button"
+              id="mic"
+              title="Voice order"
+              aria-label="Voice order"
+            >
+              <i data-i="mic"></i>
+            </button>
+            <button type="submit" id="send" aria-label="Send">
+              <i data-i="arrow-up"></i>
+            </button>
+          </form>
+          <div class="note row">
+            <i data-i="shield-check"></i>Genie always asks before placing an
+            order.
+          </div>
+        </div>
+      </section>
+      <aside id="sidebar">
+        <div class="panel cart">
+          <div class="row heading">
+            <i data-i="shopping-bag"></i>
+            <h2>Your cart</h2>
+            <span id="count">0</span>
+            <div class="grow"></div>
+            <button class="small" id="clear" hidden>Clear</button
+            ><button class="small" id="closeCart" aria-label="Close cart">
+              <i data-i="x"></i>
+            </button>
+          </div>
+          <div id="basket"></div>
+          <button class="small" id="group">
+            <i data-i="plus"></i>Start group order
+          </button>
+        </div>
+        <div class="panel prefs">
+          <div class="row heading">
+            <i data-i="sliders-horizontal"></i>
+            <h2>Preferences</h2>
+            <div class="grow"></div>
+            <button class="small" id="edit">Edit</button>
+          </div>
+          <div id="prefs"></div>
+        </div>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <div class="row heading">
+        <h2 id="title"></h2>
+        <div class="grow"></div>
+        <button id="close" aria-label="Close"><i data-i="x"></i></button>
+      </div>
+      <div id="body"></div>
+      <p role="alert" id="warning"></p>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
