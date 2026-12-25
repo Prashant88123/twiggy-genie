@@ -14,7 +14,21 @@ flowchart LR
 
 ## Public deployment
 
-The diagram above shows the Python implementation. The hosted service runs the same frontend on a Cloudflare Worker. The platform owns the origin-level MCP OAuth route, so the submitted application base ends in `/genie`. The app exposes `POST /api/eval/token` and Streamable HTTP `/mcp` beneath that base. `edge/worker.js` dispatches REST and stateless JSON-RPC. The nine schemas in `edge/tools.json` were exported from FastMCP. `edge/genie.js` invokes the same validated tool dispatcher in `edge/commerce.js` directly. Each turn emits tool events and reply chunks. Tracking uses a single SSE update per connection, with the browser reconnecting every three seconds.
+The diagram above shows the Python implementation. The public application uses this path.
+
+```mermaid
+flowchart LR
+  Browser -->|Static files| Vercel
+  Browser -->|REST and SSE| Gateway[Vercel Node function]
+  Assistant -->|POST /mcp| Gateway
+  Gateway -->|HTTPS and bearer| Worker[Commerce Worker]
+  Worker --> D1
+  Worker --> Catalogue
+```
+
+The Vercel project exposes the UI at `/`, the token endpoint at `/api/eval/token` and MCP at `/mcp`. The Vercel function forwards requests to a fixed HTTPS backend configured through `TWIGGY_API_BASE`. It preserves query filters, bearer credentials and MCP headers, streams response bodies, drops origin cookies and disables caching of user-specific data. The extra network hop adds latency and the system depends on both hosts. Durable data remains in D1.
+
+`edge/worker.js` dispatches REST and stateless JSON-RPC. The nine schemas in `edge/tools.json` were exported from FastMCP. `edge/genie.js` invokes the same validated tool dispatcher in `edge/commerce.js` directly. Each turn emits tool events and reply chunks. Tracking uses a single SSE update per connection, with the browser reconnecting every three seconds.
 
 D1 holds two tables. The `accounts` row stores the profile, cart, revision, preview, active invite, chat state and last 50 orders as a per-account JSON document alongside an email and a salted PBKDF2 password verifier for registered accounts. The `sessions` table maps token digests to an account with a 24-hour expiry. This store is separate from local SQLite. A version-checked SQL update commits checkout and removes the pending confirmation together. A second writer working on the previous version gets a conflict. A group contribution checks both versions and updates both rows in a single SQL statement. This favors consistency with a compact schema at the cost of rewriting the document and limiting history. A production extension would normalize order history, expire abandoned guest data, and unify the two planners to prevent drift.
 

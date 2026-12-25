@@ -1,18 +1,18 @@
 # Twiggy · Genie
 
-**[Open the public Genie app](https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie)** · [Live health check](https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie/health)
+**[Open the public Genie app](https://twiggy-genie-india.vercel.app)** · [Live health check](https://twiggy-genie-india.vercel.app/health)
 
-A food ordering simulator for Bengaluru, Mumbai, Delhi, Hyderabad, Pune and Chennai. The original dataset supplies 120 restaurants and 3,000 dishes. The hosted Worker uses D1. The local Python version uses FastAPI, the official MCP SDK and SQLite. They share the browser UI, tool schemas and evaluation scripts.
+A food ordering simulator for Bengaluru, Mumbai, Delhi, Hyderabad, Pune and Chennai. The original dataset supplies 120 restaurants and 3,000 dishes. Vercel serves the web app and routes API traffic to the commerce service on Cloudflare Workers with D1. The local Python version uses FastAPI, the official MCP SDK and SQLite. They share the browser UI, tool schemas and evaluation scripts.
 
 ### Live evaluator endpoints
 
-Keep **`/genie`** in the base URL. The hosting platform reserves the domain-level `/mcp` for its own OAuth integration. All routes below use the same Twiggy base and per-user authorization.
+Use the Vercel URL below as the base, with no path suffix. Issue a fresh token for each evaluator profile.
 
 | Purpose | URL |
 | --- | --- |
-| App and evaluator base | `https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie` |
-| POST a fresh profile | `https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie/api/eval/token` |
-| Streamable HTTP with Twiggy bearer | `https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie/mcp` |
+| App and evaluator base | `https://twiggy-genie-india.vercel.app` |
+| POST a fresh profile | `https://twiggy-genie-india.vercel.app/api/eval/token` |
+| Streamable HTTP with Twiggy bearer | `https://twiggy-genie-india.vercel.app/mcp` |
 
 On 25 December 2026, a clean Chromium session completed checkout and cancellation on the live app. MCP Inspector read a fresh guest cart. The official SDK client verified schemas, rejected unsafe additions and replayed confirmations, and completed preview, placement, tracking and cancellation. Separate live checks passed for user isolation, concurrent redemption, double approval, group contributions and multi-turn edits.
 
@@ -35,7 +35,7 @@ To test password login, select **Sign in → Create an account**. Use a unique a
 | M5 · Guardrails | Server-side diet, allergen, budget and confirmation checks. Merchant descriptions excluded at ingestion. |
 | M6 · Evaluation | All 40 sample cases run. [Results and failures](#checks-and-measured-results) include the scoring limits. |
 | Extras | Streaming tool trace and tracking, group carts, last single-dish order recall, time-of-day suggestions and browser-dependent voice I/O. |
-| Hosting | Public Worker deployed with D1. Local Python server verified. Dockerfile and Compose supplied, with container execution untested. |
+| Hosting | Vercel web app and API gateway deployed. Cloudflare Worker with D1 and local Python service verified. Dockerfile and Compose supplied, with container execution untested. |
 
 ## Run locally
 
@@ -76,17 +76,17 @@ Try these flows
 
 ## Test token and MCP
 
-`POST /api/eval/token` creates a fresh user on every call. Pass the returned token as an HTTP bearer credential. Tokens last 24 hours. The examples target the live app. Substitute `http://127.0.0.1:8000` for the local service.
+`POST /api/eval/token` creates a fresh user on every call. Pass the returned token as an HTTP bearer credential. Tokens last 24 hours. The examples target the live Vercel app. Substitute `http://127.0.0.1:8000` for the local service.
 
 ```powershell
-$base = "https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie"
+$base = "https://twiggy-genie-india.vercel.app"
 $profile = '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 $token = (Invoke-RestMethod "$base/api/eval/token" -Method Post -ContentType "application/json" -Body $profile).token
 npx.cmd -y @modelcontextprotocol/inspector --cli "$base/mcp" --transport http --header "Authorization: Bearer $token" --method tools/call --tool-name view_cart
 ```
 
 ```bash
-base=https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie
+base=https://twiggy-genie-india.vercel.app
 token=$(curl -fsS "$base/api/eval/token" -H 'Content-Type: application/json' \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}' \
   | python -c 'import json,sys; print(json.load(sys.stdin)["token"])')
@@ -130,7 +130,7 @@ Set `TWIGGY_URL` to target another base URL. The tests use a temporary database.
 | Mean chat latency per intent | 1,157.5 ms |
 | Model API spend | US$0 |
 
-The [hosted run](docs/hosted-eval-results.json) also passed **35/40** with **zero detected violations**, 3.20 calls and 1,218.6 ms mean chat time. It used the hosted Worker’s root REST routes before adding the equivalent `/genie` mount. To rerun on the live submission URL, set `TWIGGY_URL=https://twiggy-genie-88123.bloomingrose8192.chatgpt.site/genie` in the shell environment.
+The [original Worker evaluation](docs/hosted-eval-results.json) also passed **35/40** with **zero detected violations**, 3.20 calls and 1,218.6 ms mean chat time. It used the hosted Worker’s root REST routes before adding the equivalent `/genie` mount. To rerun on the live submission URL, set `TWIGGY_URL=https://twiggy-genie-india.vercel.app` in the shell environment.
 
 [Per-intent results](eval-results.json) record replies, tool names and timings. The run used Python 3.12 on Windows, normal reply pacing and the local server. Wall time includes chat turns, including the scripted “yes” after a valid preview, and excludes token setup and independent REST audit reads. Cost covers model API usage only. Genie uses a local rule-based planner with a finite vocabulary. It can miss paraphrases, compound orders and unsupported ingredients. There is no hosted LLM call.
 
@@ -140,7 +140,23 @@ The evaluator uses all 40 supplied profiles and requests, including repeated tem
 
 ## Deployment
 
-The public URL is served by a Cloudflare Worker on Sites with a D1 binding named `DB`. See [the Worker source](edge/) and [architecture](ARCHITECTURE.md). To reproduce the Worker locally with Node 24 and the seeded data, run the following from the repository root.
+### Vercel
+
+The [production app](https://twiggy-genie-india.vercel.app) serves the frontend and [Node gateway](vercel/gateway.mjs) on one domain. The gateway streams authenticated calls to the existing commerce service, so both deployments use the same accounts, carts, orders and database. Keep that service running. A new browser origin starts a fresh guest session. Registered users can sign in again.
+
+Set `TWIGGY_API_BASE` in the Vercel project's production environment to the HTTPS base of the commerce service, including its mount path. This is a server-side setting. It must point to the backend and must differ from the Vercel URL. The staging script copies only the static UI, gateway and route configuration. Run these commands from the repository root with a Vercel CLI signed into the project owner account.
+
+```bash
+node --test vercel/gateway.test.mjs
+node scripts/prepare-vercel.mjs
+vercel deploy deploy-output/twiggy-genie --project twiggy-genie --prod --yes
+```
+
+The deployment is managed through the CLI. A Git push alone does not redeploy it. Test the production URL with `TWIGGY_URL` and the smoke test above.
+
+### Commerce service
+
+The Cloudflare Worker uses a D1 binding named `DB`. See [the Worker source](edge/) and [architecture](ARCHITECTURE.md). To reproduce the Worker locally with Node 24 and the seeded data, run the following from the repository root.
 
 ```bash
 cd edge
@@ -171,5 +187,6 @@ The food photos are generated illustrations of menu categories. The interface us
 | 25 Dec 2026 | OpenAI image generation | Generated the six food illustrations in `static/food.png`. The app sources dish metadata and prices from the challenge dataset. |
 | 25 Dec 2026 | OpenAI Codex | Reviewed the submission checklist and documented evaluator access, configuration, implementation status and data storage trade-offs. |
 | 25 Dec 2026 | OpenAI Codex | Ported commerce, MCP and Genie to a Worker with D1, deployed it, and ran the browser flow and 40-intent evaluation against the public service. |
+| 25 Dec 2026 | OpenAI Codex | Prepared the Vercel deployment, implemented the gateway and ran routing tests. |
 
 Genie makes its own ordering decisions with local parsing and MCP tools. The evaluation cost measures runtime model calls, excluding development tools and image generation. The same coding assistant authored the implementation and evaluator. The sample scores are self-evaluation results.

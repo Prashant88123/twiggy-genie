@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["bom1"],
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/gateway?route=mcp" },
+    { "source": "/health", "destination": "/api/gateway?route=health" },
+    { "source": "/api/:path*", "destination": "/api/gateway?route=api/:path*" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" }
+      ]
+    }
+  ]
+}
