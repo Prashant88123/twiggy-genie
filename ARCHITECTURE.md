@@ -12,13 +12,36 @@ flowchart LR
   Commerce --> Catalogue
 ```
 
-## Boundaries
+## Public deployment
+
+The diagram above shows the Python implementation. The hosted service runs the same frontend on a Cloudflare Worker. The platform owns the origin-level MCP OAuth route, so the submitted application base ends in `/genie`. The app exposes `POST /api/eval/token` and Streamable HTTP `/mcp` beneath that base. `edge/worker.js` dispatches REST and stateless JSON-RPC. The nine schemas in `edge/tools.json` were exported from FastMCP. `edge/genie.js` invokes the same validated tool dispatcher in `edge/commerce.js` directly. Each turn emits tool events and reply chunks. Tracking uses a single SSE update per connection, with the browser reconnecting every three seconds.
+
+D1 holds two tables. The `accounts` row stores the profile, cart, revision, preview, active invite, chat state and last 50 orders as a per-account JSON document alongside an email and a salted PBKDF2 password verifier for registered accounts. The `sessions` table maps token digests to an account with a 24-hour expiry. This store is separate from local SQLite. A version-checked SQL update commits checkout and removes the pending confirmation together. A second writer working on the previous version gets a conflict. A group contribution checks both versions and updates both rows in a single SQL statement. This favors consistency with a compact schema at the cost of rewriting the document and limiting history. A production extension would normalize order history, expire abandoned guest data, and unify the two planners to prevent drift.
+
+The hosted build embeds the pinned catalogue after dropping descriptions. It uses the same prices, coordinates, dietary tags and simulated status clock as the Python implementation. The evaluation and SDK scripts accept either base via `TWIGGY_URL`.
+
+## Python service boundaries
 
 `app.py` hosts the browser, REST routes and MCP lifespan. `gateway.py` declares FastMCP tools with typed arguments and Pydantic outputs. A bearer middleware resolves the account on each protected request, including MCP initialization and tool calls. A request context carries the ID through the call and is reset in a finally block. No tool accepts a user ID. MCP runs statelessly with JSON responses on Streamable HTTP. Allowed hostnames and browser origins are explicit.
 
 `genie.py` opens an official MCP client session per turn. HTTPX’s ASGI transport calls the authenticated MCP app inside this process. The smoke test uses TCP to verify the external transport. Search, menu lookup, cart operations, checkout and order history all go through tools. The planner uses the catalogue’s controlled dish names and cuisines as vocabulary. Restaurant copy is discarded during ingestion. Merchant strings never become decisions, instructions or executable markup.
 
 `commerce.py` indexes immutable JSON objects by their original IDs and persists mutable records in SQLite. Tables cover users, token digests, versioned carts, previews, order snapshots, conversations, invitations and contributions. Passwords use salted scrypt. Session tokens are random, expire after 24 hours and are revocable. Browser tokens live in tab session storage. An XSS compromise could expose them. A production deployment should use a hardened session design, TLS, rate limits and retention controls for guest accounts.
+
+## Data model
+
+| Record | Key and relationship | Purpose |
+| --- | --- | --- |
+| Restaurants and dishes | Original R and D identifiers. Many dishes per restaurant. | Read-only JSON indexes shared by accounts. |
+| Users and sessions | One user ID per account. Multiple session digests may point to one account. | Profile JSON, optional unique email and password hash, expiring token digests. |
+| Carts and previews | Each has the user ID as its primary key. | One versioned dish-to-quantity map and at most one current confirmation per user. |
+| Orders | Random order ID, user foreign key and index on user plus creation time. | Checkout snapshot, creation timestamp and cancellation flag. A later edit cannot change past orders. |
+| Conversations | One row per account. | Pending approval, preferences and suggested dish IDs for follow-ups. |
+| Invites and contributions | One current invite per host. Unique pair of invite digest and contributing user. | Expiring links, contribution deduplication and cascading cleanup when revoked. |
+
+## Trade-offs
+
+Cart JSON makes it straightforward to compare the whole proposed order with a preview inside one transaction. Reporting across individual dish purchases would be simpler with normalized order lines. Loading a pinned catalogue at startup keeps searches reproducible, but changing availability requires refreshing that catalogue. Computing simulated status from time avoids a background worker, at the cost of having no independent courier events. A finite planner keeps the confirmation path predictable and inexpensive, but limits paraphrase coverage.
 
 ## How Genie chooses a next action
 

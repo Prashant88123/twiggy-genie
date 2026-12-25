@@ -2,6 +2,7 @@ data/
 data.zip
 .venv*/
 .env*
+!.env.example
 *.sqlite*
 *.db*
 __pycache__/

@@ -32,6 +32,7 @@ const allergenNames = [
 ];
 const nice = (s) => s[0].toUpperCase() + s.slice(1).replaceAll("_", " ");
 const key = "twiggy-token";
+const basePath = /^\/genie(?:\/|$)/.test(location.pathname) ? "/genie" : "";
 const invite = new URLSearchParams(location.hash.slice(1)).get("group");
 if (invite && /^[a-zA-Z0-9_-]{32}$/.test(invite)) {
   sessionStorage.setItem("group", invite);
@@ -58,7 +59,7 @@ function toast(message) {
   toaster = setTimeout(() => ($("toast").hidden = true), 3500);
 }
 async function api(path, body, method = body ? "POST" : "GET", signal) {
-  const response = await fetch("/api/" + path, {
+  const response = await fetch(basePath + "/api/" + path, {
     method,
     headers: {
       "Content-Type": "application/json",
@@ -463,7 +464,7 @@ $("group").onclick = async () => {
       "Group order",
       '<p>Send this link to friends in your city. They can add their cart once. You review the total and place the order.</p><label>Invite link<input readonly id="link"></label><p class="quiet">Expires in 30 minutes or when you clear or order your cart.</p><button id="copy" class="primary">Copy link</button><div class="row"><button class="small" id="renew">New link</button><div class="grow"></div><button class="small" id="revoke">Stop sharing</button></div>',
     );
-    $("link").value = location.origin + "/#group=" + code;
+    $("link").value = location.origin + basePath + "/#group=" + code;
     $("copy").onclick = async () => {
       try {
         await navigator.clipboard.writeText($("link").value);

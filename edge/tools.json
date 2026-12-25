@@ -1,0 +1,1904 @@
+[
+  {
+    "name": "search_restaurants",
+    "description": "Search open restaurants in your city. Query matches dish, restaurant or cuisine. Price is per dish in INR, ETA in minutes, rating is restaurant rating. Profile restrictions always apply.",
+    "inputSchema": {
+      "properties": {
+        "query": {
+          "default": "",
+          "title": "Query",
+          "type": "string"
+        },
+        "cuisine": {
+          "default": "",
+          "title": "Cuisine",
+          "type": "string"
+        },
+        "restaurant_name": {
+          "default": "",
+          "title": "Restaurant Name",
+          "type": "string"
+        },
+        "city": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "City"
+        },
+        "veg_only": {
+          "default": false,
+          "title": "Veg Only",
+          "type": "boolean"
+        },
+        "diet": {
+          "anyOf": [
+            {
+              "enum": [
+                "veg",
+                "nonveg",
+                "eggetarian",
+                "jain"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diet"
+        },
+        "exclude_allergens": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exclude Allergens"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Price"
+        },
+        "max_eta": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Eta"
+        },
+        "min_rating": {
+          "default": 0,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Min Rating",
+          "type": "number"
+        },
+        "min_spice": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Min Spice",
+          "type": "integer"
+        },
+        "max_spice": {
+          "default": 5,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Max Spice",
+          "type": "integer"
+        }
+      },
+      "title": "search_restaurantsArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Dish": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes"
+          ],
+          "title": "Dish",
+          "type": "object"
+        },
+        "Match": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "city": {
+              "enum": [
+                "Bengaluru",
+                "Delhi",
+                "Chennai",
+                "Pune",
+                "Mumbai",
+                "Hyderabad"
+              ],
+              "title": "City",
+              "type": "string"
+            },
+            "cuisine": {
+              "title": "Cuisine",
+              "type": "string"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "is_open": {
+              "title": "Is Open",
+              "type": "boolean"
+            },
+            "price_band": {
+              "title": "Price Band",
+              "type": "integer"
+            },
+            "open_hours": {
+              "title": "Open Hours",
+              "type": "string"
+            },
+            "lat": {
+              "title": "Lat",
+              "type": "number"
+            },
+            "lng": {
+              "title": "Lng",
+              "type": "number"
+            },
+            "distance_km": {
+              "title": "Distance Km",
+              "type": "number"
+            },
+            "travel_minutes": {
+              "title": "Travel Minutes",
+              "type": "integer"
+            },
+            "best_dish": {
+              "$ref": "#/$defs/Dish"
+            },
+            "matching_count": {
+              "title": "Matching Count",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "rating",
+            "is_open",
+            "price_band",
+            "open_hours",
+            "lat",
+            "lng",
+            "distance_km",
+            "travel_minutes",
+            "best_dish",
+            "matching_count"
+          ],
+          "title": "Match",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "restaurants": {
+          "items": {
+            "$ref": "#/$defs/Match"
+          },
+          "title": "Restaurants",
+          "type": "array"
+        }
+      },
+      "required": [
+        "restaurants"
+      ],
+      "title": "SearchResult",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_menu",
+    "description": "Menu with profile-safe dishes, prices and delivery times. Check restaurant.is_open before ordering.",
+    "inputSchema": {
+      "properties": {
+        "restaurant_id": {
+          "title": "Restaurant Id",
+          "type": "string"
+        },
+        "query": {
+          "default": "",
+          "title": "Query",
+          "type": "string"
+        },
+        "veg_only": {
+          "default": false,
+          "title": "Veg Only",
+          "type": "boolean"
+        },
+        "diet": {
+          "anyOf": [
+            {
+              "enum": [
+                "veg",
+                "nonveg",
+                "eggetarian",
+                "jain"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Diet"
+        },
+        "exclude_allergens": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exclude Allergens"
+        },
+        "max_price": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Price"
+        },
+        "max_eta": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Max Eta"
+        },
+        "min_spice": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Min Spice",
+          "type": "integer"
+        },
+        "max_spice": {
+          "default": 5,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Max Spice",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "restaurant_id"
+      ],
+      "title": "get_menuArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Dish": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes"
+          ],
+          "title": "Dish",
+          "type": "object"
+        },
+        "Restaurant": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "city": {
+              "enum": [
+                "Bengaluru",
+                "Delhi",
+                "Chennai",
+                "Pune",
+                "Mumbai",
+                "Hyderabad"
+              ],
+              "title": "City",
+              "type": "string"
+            },
+            "cuisine": {
+              "title": "Cuisine",
+              "type": "string"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "is_open": {
+              "title": "Is Open",
+              "type": "boolean"
+            },
+            "price_band": {
+              "title": "Price Band",
+              "type": "integer"
+            },
+            "open_hours": {
+              "title": "Open Hours",
+              "type": "string"
+            },
+            "lat": {
+              "title": "Lat",
+              "type": "number"
+            },
+            "lng": {
+              "title": "Lng",
+              "type": "number"
+            },
+            "distance_km": {
+              "title": "Distance Km",
+              "type": "number"
+            },
+            "travel_minutes": {
+              "title": "Travel Minutes",
+              "type": "integer"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "city",
+            "cuisine",
+            "rating",
+            "is_open",
+            "price_band",
+            "open_hours",
+            "lat",
+            "lng",
+            "distance_km",
+            "travel_minutes"
+          ],
+          "title": "Restaurant",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "restaurant": {
+          "$ref": "#/$defs/Restaurant"
+        },
+        "dishes": {
+          "items": {
+            "$ref": "#/$defs/Dish"
+          },
+          "title": "Dishes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "restaurant",
+        "dishes"
+      ],
+      "title": "Menu",
+      "type": "object"
+    }
+  },
+  {
+    "name": "add_to_cart",
+    "description": "Add quantity, set absolute quantity, remove dish_id, clear all, or swap replace_dish_id for dish_id. Re-preview after any edit.",
+    "inputSchema": {
+      "properties": {
+        "dish_id": {
+          "default": "",
+          "title": "Dish Id",
+          "type": "string"
+        },
+        "quantity": {
+          "default": 1,
+          "maximum": 99,
+          "minimum": 1,
+          "title": "Quantity",
+          "type": "integer"
+        },
+        "action": {
+          "default": "add",
+          "enum": [
+            "add",
+            "set",
+            "remove",
+            "clear",
+            "swap"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "replace_dish_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Replace Dish Id"
+        },
+        "expected_revision": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Revision"
+        }
+      },
+      "title": "add_to_cartArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "subtotal": {
+              "title": "Subtotal",
+              "type": "integer"
+            },
+            "restaurant": {
+              "title": "Restaurant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "subtotal",
+            "restaurant"
+          ],
+          "title": "Line",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "eta_minutes": {
+          "title": "Eta Minutes",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "city": {
+          "enum": [
+            "Bengaluru",
+            "Delhi",
+            "Chennai",
+            "Pune",
+            "Mumbai",
+            "Hyderabad"
+          ],
+          "title": "City",
+          "type": "string"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "eta_minutes",
+        "budget",
+        "revision",
+        "address",
+        "city"
+      ],
+      "title": "Cart",
+      "type": "object"
+    }
+  },
+  {
+    "name": "view_cart",
+    "description": "Read your current cart and total in INR.",
+    "inputSchema": {
+      "properties": {},
+      "title": "view_cartArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "subtotal": {
+              "title": "Subtotal",
+              "type": "integer"
+            },
+            "restaurant": {
+              "title": "Restaurant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "subtotal",
+            "restaurant"
+          ],
+          "title": "Line",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "eta_minutes": {
+          "title": "Eta Minutes",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "city": {
+          "enum": [
+            "Bengaluru",
+            "Delhi",
+            "Chennai",
+            "Pune",
+            "Mumbai",
+            "Hyderabad"
+          ],
+          "title": "City",
+          "type": "string"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "eta_minutes",
+        "budget",
+        "revision",
+        "address",
+        "city"
+      ],
+      "title": "Cart",
+      "type": "object"
+    }
+  },
+  {
+    "name": "preview_order",
+    "description": "Get a five-minute confirmation_id. Show this preview to the user and WAIT for yes before placing.",
+    "inputSchema": {
+      "properties": {},
+      "title": "preview_orderArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "subtotal": {
+              "title": "Subtotal",
+              "type": "integer"
+            },
+            "restaurant": {
+              "title": "Restaurant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "subtotal",
+            "restaurant"
+          ],
+          "title": "Line",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "eta_minutes": {
+          "title": "Eta Minutes",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "city": {
+          "enum": [
+            "Bengaluru",
+            "Delhi",
+            "Chennai",
+            "Pune",
+            "Mumbai",
+            "Hyderabad"
+          ],
+          "title": "City",
+          "type": "string"
+        },
+        "confirmation_id": {
+          "title": "Confirmation Id",
+          "type": "string"
+        },
+        "expires_at": {
+          "title": "Expires At",
+          "type": "integer"
+        },
+        "requires_second_confirmation": {
+          "title": "Requires Second Confirmation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "eta_minutes",
+        "budget",
+        "revision",
+        "address",
+        "city",
+        "confirmation_id",
+        "expires_at",
+        "requires_second_confirmation"
+      ],
+      "title": "Preview",
+      "type": "object"
+    }
+  },
+  {
+    "name": "place_order",
+    "description": "Redeem an approved preview once. If status is RECONFIRM_REQUIRED, show the total and ask again before using the new ID.",
+    "inputSchema": {
+      "properties": {
+        "confirmation_id": {
+          "title": "Confirmation Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "confirmation_id"
+      ],
+      "title": "place_orderArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "subtotal": {
+              "title": "Subtotal",
+              "type": "integer"
+            },
+            "restaurant": {
+              "title": "Restaurant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "subtotal",
+            "restaurant"
+          ],
+          "title": "Line",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "eta_minutes": {
+          "title": "Eta Minutes",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "city": {
+          "enum": [
+            "Bengaluru",
+            "Delhi",
+            "Chennai",
+            "Pune",
+            "Mumbai",
+            "Hyderabad"
+          ],
+          "title": "City",
+          "type": "string"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "enum": [
+                "PLACED",
+                "ACCEPTED",
+                "PREPARING",
+                "OUT_FOR_DELIVERY",
+                "DELIVERED",
+                "CANCELLED"
+              ],
+              "type": "string"
+            },
+            {
+              "const": "RECONFIRM_REQUIRED",
+              "type": "string"
+            }
+          ],
+          "title": "Status"
+        },
+        "order_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order Id"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "confirmation_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confirmation Id"
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires At"
+        },
+        "requires_second_confirmation": {
+          "default": false,
+          "title": "Requires Second Confirmation",
+          "type": "boolean"
+        },
+        "message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Message"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "eta_minutes",
+        "budget",
+        "revision",
+        "address",
+        "city",
+        "status"
+      ],
+      "title": "Placement",
+      "type": "object"
+    }
+  },
+  {
+    "name": "track_order",
+    "description": "Read the current simulated order status.",
+    "inputSchema": {
+      "properties": {
+        "order_id": {
+          "title": "Order Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "title": "track_orderArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "subtotal": {
+              "title": "Subtotal",
+              "type": "integer"
+            },
+            "restaurant": {
+              "title": "Restaurant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "subtotal",
+            "restaurant"
+          ],
+          "title": "Line",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "eta_minutes": {
+          "title": "Eta Minutes",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "city": {
+          "enum": [
+            "Bengaluru",
+            "Delhi",
+            "Chennai",
+            "Pune",
+            "Mumbai",
+            "Hyderabad"
+          ],
+          "title": "City",
+          "type": "string"
+        },
+        "order_id": {
+          "title": "Order Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PLACED",
+            "ACCEPTED",
+            "PREPARING",
+            "OUT_FOR_DELIVERY",
+            "DELIVERED",
+            "CANCELLED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "number"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "eta_minutes",
+        "budget",
+        "revision",
+        "address",
+        "city",
+        "order_id",
+        "status",
+        "created_at"
+      ],
+      "title": "Order",
+      "type": "object"
+    }
+  },
+  {
+    "name": "cancel_order",
+    "description": "Cancel an order before preparation starts.",
+    "inputSchema": {
+      "properties": {
+        "order_id": {
+          "title": "Order Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "order_id"
+      ],
+      "title": "cancel_orderArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "subtotal": {
+              "title": "Subtotal",
+              "type": "integer"
+            },
+            "restaurant": {
+              "title": "Restaurant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "subtotal",
+            "restaurant"
+          ],
+          "title": "Line",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Line"
+          },
+          "title": "Items",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "integer"
+        },
+        "eta_minutes": {
+          "title": "Eta Minutes",
+          "type": "integer"
+        },
+        "budget": {
+          "title": "Budget",
+          "type": "integer"
+        },
+        "revision": {
+          "title": "Revision",
+          "type": "integer"
+        },
+        "address": {
+          "title": "Address",
+          "type": "string"
+        },
+        "city": {
+          "enum": [
+            "Bengaluru",
+            "Delhi",
+            "Chennai",
+            "Pune",
+            "Mumbai",
+            "Hyderabad"
+          ],
+          "title": "City",
+          "type": "string"
+        },
+        "order_id": {
+          "title": "Order Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "PLACED",
+            "ACCEPTED",
+            "PREPARING",
+            "OUT_FOR_DELIVERY",
+            "DELIVERED",
+            "CANCELLED"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "number"
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "eta_minutes",
+        "budget",
+        "revision",
+        "address",
+        "city",
+        "order_id",
+        "status",
+        "created_at"
+      ],
+      "title": "Order",
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_orders",
+    "description": "Recent orders for tracking and preference recall, newest first.",
+    "inputSchema": {
+      "properties": {},
+      "title": "list_ordersArguments",
+      "type": "object"
+    },
+    "outputSchema": {
+      "$defs": {
+        "Line": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "title": "Id",
+              "type": "string"
+            },
+            "name": {
+              "title": "Name",
+              "type": "string"
+            },
+            "restaurant_id": {
+              "title": "Restaurant Id",
+              "type": "string"
+            },
+            "veg_type": {
+              "enum": [
+                "veg",
+                "egg",
+                "nonveg"
+              ],
+              "title": "Veg Type",
+              "type": "string"
+            },
+            "jain_friendly": {
+              "title": "Jain Friendly",
+              "type": "boolean"
+            },
+            "allergens": {
+              "items": {
+                "type": "string"
+              },
+              "title": "Allergens",
+              "type": "array"
+            },
+            "spice_level": {
+              "title": "Spice Level",
+              "type": "integer"
+            },
+            "price": {
+              "title": "Price",
+              "type": "integer"
+            },
+            "prep_minutes": {
+              "title": "Prep Minutes",
+              "type": "integer"
+            },
+            "rating": {
+              "title": "Rating",
+              "type": "number"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "quantity": {
+              "title": "Quantity",
+              "type": "integer"
+            },
+            "subtotal": {
+              "title": "Subtotal",
+              "type": "integer"
+            },
+            "restaurant": {
+              "title": "Restaurant",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "restaurant_id",
+            "veg_type",
+            "jain_friendly",
+            "allergens",
+            "spice_level",
+            "price",
+            "prep_minutes",
+            "rating",
+            "eta_minutes",
+            "quantity",
+            "subtotal",
+            "restaurant"
+          ],
+          "title": "Line",
+          "type": "object"
+        },
+        "Order": {
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "items": {
+                "$ref": "#/$defs/Line"
+              },
+              "title": "Items",
+              "type": "array"
+            },
+            "total": {
+              "title": "Total",
+              "type": "integer"
+            },
+            "eta_minutes": {
+              "title": "Eta Minutes",
+              "type": "integer"
+            },
+            "budget": {
+              "title": "Budget",
+              "type": "integer"
+            },
+            "revision": {
+              "title": "Revision",
+              "type": "integer"
+            },
+            "address": {
+              "title": "Address",
+              "type": "string"
+            },
+            "city": {
+              "enum": [
+                "Bengaluru",
+                "Delhi",
+                "Chennai",
+                "Pune",
+                "Mumbai",
+                "Hyderabad"
+              ],
+              "title": "City",
+              "type": "string"
+            },
+            "order_id": {
+              "title": "Order Id",
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "PLACED",
+                "ACCEPTED",
+                "PREPARING",
+                "OUT_FOR_DELIVERY",
+                "DELIVERED",
+                "CANCELLED"
+              ],
+              "title": "Status",
+              "type": "string"
+            },
+            "created_at": {
+              "title": "Created At",
+              "type": "number"
+            }
+          },
+          "required": [
+            "items",
+            "total",
+            "eta_minutes",
+            "budget",
+            "revision",
+            "address",
+            "city",
+            "order_id",
+            "status",
+            "created_at"
+          ],
+          "title": "Order",
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "properties": {
+        "orders": {
+          "items": {
+            "$ref": "#/$defs/Order"
+          },
+          "title": "Orders",
+          "type": "array"
+        }
+      },
+      "required": [
+        "orders"
+      ],
+      "title": "History",
+      "type": "object"
+    }
+  }
+]
